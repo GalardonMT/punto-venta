@@ -16,7 +16,6 @@ function getCSRFToken() {
 
 document.addEventListener("DOMContentLoaded", () => {
     const inputBusqueda = document.getElementById('busquedaProducto');
-    const botonBusqueda = document.getElementById('botonBuscarProductos');
     const editMetodoPago = document.getElementById('editMetodoPago');
     const selectCategoria = document.getElementById('selectorCategoriaRapida');
     const inputBusquedaComanda = document.getElementById('busquedaComanda');
@@ -29,23 +28,15 @@ document.addEventListener("DOMContentLoaded", () => {
         editMetodoPago.addEventListener('change', mostrarCamposPagoEdicion);
     }
 
-    if (botonBusqueda) {
-        botonBusqueda.addEventListener('click', ejecutarBusquedaProductos);
-    }
-
-    if (inputBusqueda) {
-        inputBusqueda.addEventListener('input', () => filtrarProductosPorTexto(inputBusqueda.value.toLowerCase()));
-        inputBusqueda.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                ejecutarBusquedaProductos();
-            }
+    inputBusqueda?.addEventListener('input', filtrarCatalogoComanda);
+    selectCategoria?.addEventListener('change', filtrarCatalogoComanda);
+    document.querySelectorAll('[data-comanda-seccion]').forEach((boton) => {
+        boton.addEventListener('click', () => {
+            const seccion = document.getElementById(boton.dataset.comandaSeccion);
+            seccion.focus({ preventScroll: true });
+            seccion.scrollIntoView({ block: 'start' });
         });
-    }
-
-    if (selectCategoria) {
-        selectCategoria.addEventListener('change', () => filtrarProductosPorCategoria(selectCategoria.value));
-    }
+    });
 
     if (botonesFiltro.length) {
         botonesFiltro.forEach(btn => {
@@ -94,47 +85,20 @@ document.addEventListener("DOMContentLoaded", () => {
     setInterval(actualizarComandas, AUTO_REFRESH_MS);
 });
 
-function mostrarProducto(elemento) {
-    elemento.style.display = 'flex';
-}
+function filtrarCatalogoComanda() {
+    const texto = document.getElementById('busquedaProducto').value.trim().toLowerCase();
+    const categoria = document.getElementById('selectorCategoriaRapida').value;
+    let hayResultados = false;
 
-function ocultarProducto(elemento) {
-    elemento.style.display = 'none';
-}
-
-function mostrarTodosLosProductos() {
-    document.querySelectorAll('.burbuja-producto').forEach(mostrarProducto);
-}
-
-function ejecutarBusquedaProductos() {
-    const termino = document.getElementById('busquedaProducto')?.value || '';
-    filtrarProductosPorTexto(termino.toLowerCase());
-}
-
-function filtrarProductosPorTexto(texto) {
-    const productos = document.querySelectorAll('.burbuja-producto');
-    productos.forEach(prod => {
-        const nombre = prod.textContent.toLowerCase();
-        if (!texto || nombre.includes(texto)) {
-            mostrarProducto(prod);
-        } else {
-            ocultarProducto(prod);
-        }
-    });
-}
-
-function filtrarProductosPorCategoria(categoriaId) {
-    const productos = document.querySelectorAll('.burbuja-producto');
-    productos.forEach(prod => {
-        if (categoriaId === 'todas' || prod.dataset.categoria === categoriaId) {
-            mostrarProducto(prod);
-        } else {
-            ocultarProducto(prod);
-        }
+    document.querySelectorAll('#productosBurbuja .burbuja-producto').forEach((producto) => {
+        const nombre = producto.querySelector('.nombre-producto').textContent.toLowerCase();
+        const coincide = nombre.includes(texto)
+            && (categoria === 'todas' || producto.dataset.categoria === categoria);
+        producto.hidden = !coincide;
+        hayResultados ||= coincide;
     });
 
-    const busqueda = document.getElementById('busquedaProducto');
-    if (busqueda) busqueda.value = '';
+    document.getElementById('catalogoComandaVacio').hidden = hayResultados;
 }
 
 function resetFiltrosProductos() {
@@ -144,7 +108,7 @@ function resetFiltrosProductos() {
     const busqueda = document.getElementById('busquedaProducto');
     if (busqueda) busqueda.value = '';
 
-    mostrarTodosLosProductos();
+    filtrarCatalogoComanda();
 }
 
     const FILTROS_SERVICIO = ['delivery', 'servir', 'reserva'];
@@ -194,8 +158,7 @@ function resetFiltrosProductos() {
     function abrirModal() { 
         console.log("abrirModal: Iniciando apertura de modal");
         
-        const modal = document.getElementById("modalComanda");
-        modal.style.display = "flex";
+        mostrarEditorComanda('Nueva comanda');
 
         // Reinicia campos básicos
         document.getElementById('cliente').value = '';
@@ -243,10 +206,15 @@ function resetFiltrosProductos() {
         // Limpia ID de comanda del modal
         document.getElementById('modalComanda').dataset.comandaId = '';
 
-        // Reinicia scroll
-        document.getElementById("contenidoScroll").scrollTop = 0;
-        document.getElementById("detalle").scrollTop = 0;
-        document.getElementById("productosBurbuja").scrollTop = 0;
+    }
+
+    function mostrarEditorComanda(titulo) {
+        const modal = document.getElementById('modalComanda');
+        document.getElementById('tituloComanda').textContent = titulo;
+        modal.style.display = 'flex';
+        modal.querySelectorAll('.editor-comanda__body, .modal-column, #contenidoScroll')
+            .forEach((panel) => { panel.scrollTop = 0; });
+        modal.querySelector('.editor-comanda__header button').focus();
     }
 
     function cerrarModal() {
@@ -411,6 +379,9 @@ function resetFiltrosProductos() {
     // Actualiza la lista detalle y el total en la izquierda
     function actualizarDetalle() {
         const detalle = document.getElementById('detalle');
+        const tieneProductos = productosSeleccionados.length > 0;
+        detalle.hidden = !tieneProductos;
+        document.getElementById('detalleComandaVacio').hidden = tieneProductos;
         detalle.innerHTML = '';
         total = 0;
 
@@ -420,9 +391,9 @@ function resetFiltrosProductos() {
             li.innerHTML = `
                 <div class="detalle-item-row">
                     <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                        <img src="${item.imagen}" alt="${item.nombre}" style="width:40px; height:40px; border-radius:5px;">
+                        <img src="${escapeHtml(item.imagen)}" alt="" class="detalle-item-imagen">
                         <div>
-                            <strong>${item.nombre}</strong><br>
+                            <strong>${escapeHtml(item.nombre)}</strong><br>
                             x${item.cantidad} - $${item.subtotal}
                             ${notaProducto ? `<div class="detalle-item-nota">Nota: ${escapeHtml(notaProducto)}</div>` : ''}
                         </div>
@@ -505,7 +476,7 @@ function resetFiltrosProductos() {
     document.querySelectorAll('.burbuja-producto').forEach(burbuja => {
         burbuja.addEventListener('click', () => {
             const id = burbuja.getAttribute('data-id');
-            const nombre = burbuja.textContent.trim();
+            const nombre = burbuja.querySelector('.nombre-producto').textContent.trim();
             const precio = parseFloat(burbuja.getAttribute('data-precio'));
             const imgSrc = burbuja.querySelector('img')?.src || '';
 
@@ -662,7 +633,8 @@ function resetFiltrosProductos() {
         .then(response => response.json())
         .then(data => {
             // Abre el modal principal
-            document.getElementById('modalComanda').style.display = 'flex';
+            mostrarEditorComanda(`Comanda #${comandaId}`);
+            document.getElementById('fechaHora').textContent = data.fecha || '';
 
             // Rellena campos
             document.getElementById('cliente').value = data.cliente || '';
@@ -711,7 +683,7 @@ function resetFiltrosProductos() {
 
             // Guardamos ID en un atributo para saber si es edición
             document.getElementById('modalComanda').dataset.comandaId = comandaId;
-            document.getElementById('botonEliminarComanda').style.display = 'block';
+            document.getElementById('botonEliminarComanda').style.display = '';
 
             // Restaura filtros visuales
             resetFiltrosProductos();

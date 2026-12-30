@@ -204,18 +204,21 @@
 
     <!-- MODAL NUEVA COMANDA -->
     <div id="modalComanda" class="modal" style="display: none;">
-        <div class="modal-contenidoventa">
-            <button type="button" class="cerrar ui-close" aria-label="Cerrar" onclick="cerrarModal()">&times;</button>
+        <div class="modal-contenidoventa" role="dialog" aria-modal="true" aria-labelledby="tituloComanda">
+            <header class="editor-comanda__header">
+                <div>
+                    <h2 id="tituloComanda">Nueva comanda</h2>
+                    <p><time id="fechaHora"></time> · <span id="nombreEmpleado">{{ user.username }}</span></p>
+                </div>
+                <button type="button" class="ui-button ui-button--small" aria-label="Cerrar editor de comanda" onclick="cerrarModal()">&times;</button>
+            </header>
+            <nav class="editor-comanda__accesos" aria-label="Secciones de la comanda">
+                <button type="button" class="ui-button ui-button--small" data-comanda-seccion="datosComanda">Comanda</button>
+                <button type="button" class="ui-button ui-button--small" data-comanda-seccion="catalogoComanda">Productos</button>
+            </nav>
+            <div class="editor-comanda__body">
             <div class="modal-column columna-formulario">
-                <div class="columna-izquierda">
-                    <div class="sticky-header-comanda">
-                        <h2 class="content-header">Editando Comanda</h2>
-                        <div class="info-encabezado">
-                            <p><strong>Fecha y Hora:</strong> <span id="fechaHora"></span></p>
-                            <p><strong>Empleado:</strong> <span id="nombreEmpleado">{{ user.username }}</span></p>
-                        </div>
-                    </div>
-
+                <div id="datosComanda" tabindex="-1">
                     <div class="contenido-formulario-comanda">
                         <div id="grupoNumeroCliente" class="input-block" style="display:none;">
                             <label for="numeroCliente">Numero de Cliente (local)</label>
@@ -278,32 +281,21 @@
                             <input type="number" id="monto_transferencia" min="0" step="10" value="0">
                         </div>
 
-                        <h4>Detalle de Productos</h4>
+                        <h3>Productos agregados</h3>
+                        <p id="detalleComandaVacio">Aún no hay productos.</p>
                         <ul id="detalle" class="detalle-lista"></ul>
-                    </div>
-
-                    <div class="footer-modal-comanda">
-                        <h4>Total: $<span id="total">0</span></h4>
-                        <div class="grupo-botones">
-                            <button type="button" class="boton-modal amarillo ui-button" onclick="guardarComanda('abierta')">Guardar Comanda</button>
-                            <button type="button" class="boton-modal verde ui-button ui-button--primary" onclick="guardarComanda('cerrada')">Cerrar Comanda</button>
-                            <button type="button" class="boton-modal rojo ui-button ui-button--danger" id="botonEliminarComanda" onclick="eliminarComandaDesdeModal()" style="display: none;">Eliminar Comanda</button>
-                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="modal-divider"></div>
-
-            <div class="modal-column columna-productos">
-                <h2 class="sticky-header-comanda">Productos</h2>
-                <div class="barra-busqueda sticky-search">
-                    <div class="input-wrapper input-busqueda-compacta">
-                        <input type="text" id="busquedaProducto" placeholder="Buscar producto...">
-                        <span class="icono-busqueda"></span>
+            <section class="modal-column columna-productos" id="catalogoComanda" tabindex="-1" aria-labelledby="tituloCatalogoComanda">
+                <h3 id="tituloCatalogoComanda">Catálogo</h3>
+                <div class="editor-comanda__filtros">
+                    <div>
+                        <label for="busquedaProducto">Buscar producto</label>
+                        <input type="search" id="busquedaProducto">
                     </div>
-                    <button type="button" class="boton-buscar-producto ui-button" id="botonBuscarProductos">Buscar</button>
-                    <div class="select-wrapper">
+                    <div>
                         <label for="selectorCategoriaRapida">Categoría</label>
                         <select id="selectorCategoriaRapida">
                             <option value="todas">Todas</option>
@@ -316,22 +308,32 @@
                 <div class="contenido-scroll" id="contenidoScroll">
                     <div id="productosBurbuja" class="productos-burbuja">
                         {% for producto in productos %}
-                        <div class="burbuja-producto"
+                        <button type="button" class="burbuja-producto"
                             data-id="{{ producto.id }}"
                             data-precio="{{ producto.precio }}"
                             data-categoria="{{ producto.categoria.id }}">
                             {% if producto.imagen %}
-                                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="img-productov">
+                                <img src="{{ producto.imagen.url }}" alt="" class="img-productov">
                             {% else %}
-                                <img src="{% static 'core/img/default.jpg' %}" alt="Sin imagen" class="img-productov">
+                                <img src="{% static 'core/img/default.jpg' %}" alt="" class="img-productov">
                             {% endif %}
-                            <div class="nombre-producto">{{ producto.nombre }}</div>
-                            <div class="precio-producto">${{ producto.precio|floatformat:0 }}</div>
-                        </div>
+                            <span class="nombre-producto">{{ producto.nombre }}</span>
+                            <span class="precio-producto">${{ producto.precio|floatformat:0 }}</span>
+                        </button>
                         {% endfor %}
                     </div>
+                    <p id="catalogoComandaVacio" role="status" hidden>No se encontraron productos.</p>
                 </div>
+            </section>
             </div>
+            <footer class="editor-comanda__footer">
+                <p role="status">Total <strong>$<span id="total">0</span></strong></p>
+                <div class="editor-comanda__acciones">
+                    <button type="button" class="ui-button ui-button--danger" id="botonEliminarComanda" onclick="eliminarComandaDesdeModal()" style="display: none;">Eliminar</button>
+                    <button type="button" class="ui-button" onclick="guardarComanda('abierta')">Guardar abierta</button>
+                    <button type="button" class="ui-button ui-button--primary" onclick="guardarComanda('cerrada')">Cerrar comanda</button>
+                </div>
+            </footer>
         </div>
     </div>
 

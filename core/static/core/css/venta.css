@@ -489,15 +489,12 @@
 
 .modal-contenidoventa {
     background-color: #fff;
-    margin: 3vh auto;
-    padding: 24px;
-    border-radius: 20px;
-    width: min(92vw, 1400px);
-    max-height: 94vh;
-    min-height: 70vh;
-    display: flex;
-    flex-direction: row;
-    gap: 24px;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    width: min(calc(100% - 32px), 1100px);
+    height: min(calc(100dvh - 32px), 780px);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
     position: relative;
     box-shadow: 0 18px 46px rgba(8, 58, 74, 0.18);
     overflow: hidden;
@@ -511,20 +508,8 @@
     overflow: hidden;
 }
 
-.columna-formulario,
-.columna-productos {
-    padding: 24px;
-    overflow-y: auto;
-}
-
 .input-cliente {
     margin-bottom: 12px;
-}
-
-.modal-divider {
-    width: 1px;
-    background-color: rgba(0, 0, 0, 0.08);
-    margin: 12px 0;
 }
 
 .grupo-inputs {
@@ -663,32 +648,6 @@
 @media (max-width: 768px) {
     .productos-burbuja {
         grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-@media (max-width: 1200px) {
-    .modal-contenidoventa {
-        width: min(94vw, 1100px);
-        padding: 22px;
-        gap: 18px;
-    }
-}
-
-@media (max-width: 900px) {
-    .modal-contenidoventa {
-        flex-direction: column;
-        width: min(96vw, 820px);
-        max-height: 96vh;
-    }
-
-    .modal-contenidoventa .contenido-scroll {
-        max-height: 38vh;
-    }
-
-    .modal-divider {
-        width: 100%;
-        height: 1px;
-        margin: 8px 0 16px;
     }
 }
 
@@ -943,8 +902,7 @@
 }
 
 @media (max-width: 640px) {
-    .modal-contenido,
-    .modal-contenidoventa {
+    .modal-contenido {
         width: 94vw;
         margin: 0 auto;
         border-radius: 16px;
@@ -978,8 +936,7 @@
         width: 100%;
     }
 
-    .modal-contenido,
-    .modal-contenidoventa {
+    .modal-contenido {
         padding: 18px 16px;
     }
 }
@@ -1344,13 +1301,6 @@
         flex-direction: column;
     }
 
-    .modal-contenidoventa {
-        flex-direction: column;
-        height: auto;
-        max-height: 95vh;
-        overflow-y: auto;
-    }
-
     .burbuja-producto {
         width: 100%;
     }
@@ -1358,6 +1308,208 @@
     #servicio, #metodo_pago {
         padding: 10px 12px;
         font-size: 14px;
+    }
+}
+
+#modalComanda {
+    height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+}
+
+.editor-comanda__header,
+.editor-comanda__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 12px 16px;
+}
+
+.editor-comanda__header {
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.editor-comanda__header h2 {
+    font-size: 1.25rem;
+}
+
+.editor-comanda__header p {
+    color: var(--ui-muted);
+    font-size: .85rem;
+    margin-top: 4px;
+}
+
+.editor-comanda__accesos {
+    display: none;
+}
+
+.editor-comanda__body {
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    min-height: 0;
+}
+
+.editor-comanda__body .modal-column {
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: block;
+}
+
+.editor-comanda__body .columna-productos {
+    border-left: 1px solid var(--ui-border);
+}
+
+.editor-comanda__body h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.editor-comanda__body .contenido-formulario-comanda,
+.editor-comanda__body .contenido-scroll {
+    padding: 0;
+    height: auto;
+    overflow: visible;
+}
+
+.editor-comanda__filtros {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.editor-comanda__filtros label {
+    display: block;
+    font-size: .85rem;
+    margin-bottom: 4px;
+}
+
+.editor-comanda__filtros :is(input, select) {
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 8px;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+}
+
+.editor-comanda__body .productos-burbuja {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 112px), 1fr));
+    gap: 8px;
+}
+
+.editor-comanda__body .burbuja-producto {
+    min-height: 0;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 8px;
+    background: var(--ui-surface);
+    box-shadow: none;
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+    font: inherit;
+}
+
+.editor-comanda__body .burbuja-producto:hover {
+    transform: none;
+    background: var(--ui-hover);
+}
+
+.editor-comanda__body .burbuja-producto[hidden] {
+    display: none;
+}
+
+.editor-comanda__body .img-productov {
+    width: 64px;
+    height: 64px;
+}
+
+.editor-comanda__body .nombre-producto,
+.editor-comanda__body .precio-producto {
+    margin: 0;
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+    opacity: 1;
+}
+
+.editor-comanda__body .precio-producto,
+#catalogoComandaVacio,
+#detalleComandaVacio {
+    color: var(--ui-muted);
+}
+
+.editor-comanda__body .detalle-lista {
+    min-height: 0;
+    margin: 0;
+    list-style: none;
+    border-color: var(--ui-border);
+}
+
+.detalle-item-imagen {
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.editor-comanda__footer {
+    grid-row: 4;
+    border-top: 1px solid var(--ui-border);
+    flex-wrap: wrap;
+}
+
+.editor-comanda__footer p {
+    margin: 0;
+}
+
+.editor-comanda__footer strong {
+    margin-left: 6px;
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.editor-comanda__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+@media (max-width: 700px) {
+    .modal-contenidoventa {
+        width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+    }
+
+    .editor-comanda__accesos {
+        display: flex;
+        gap: 8px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--ui-border);
+    }
+
+    .editor-comanda__body {
+        display: block;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .editor-comanda__body .modal-column {
+        padding: 12px;
+        overflow: visible;
+    }
+
+    .editor-comanda__body .columna-productos {
+        border-left: 0;
+        border-top: 1px solid var(--ui-border);
+    }
+
+    .editor-comanda__footer {
+        padding: 8px 12px max(8px, env(safe-area-inset-bottom));
     }
 }
 
