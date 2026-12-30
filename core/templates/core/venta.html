@@ -13,13 +13,13 @@
         <div class="content-frame">
             <div class="content-header gestion-header">
                 <div class="header-title">
-                    <h2>🍽️ Gestión de Comandas</h2>
+                    <h2>Comandas</h2>
                 </div>
                 <div class="gestion-actions">
-                    <button type="button" class="boton-agregar" onclick="abrirModal()">Nueva Comanda</button>
-                    <a href="{% url 'comandas_eliminadas' %}" class="boton-agregar">Comandas Eliminadas</a>
-                    <a href="{% url 'reportes' %}" class="boton-agregar">Reportes</a>
-                    <button type="button" class="boton-cerrar-caja" onclick="mostrarModalCerrarCaja()">Cerrar Caja</button>
+                    <button type="button" class="boton-agregar ui-button ui-button--primary" onclick="abrirModal()">Nueva Comanda</button>
+                    <a href="{% url 'comandas_eliminadas' %}" class="boton-agregar ui-button">Comandas Eliminadas</a>
+                    <a href="{% url 'reportes' %}" class="boton-agregar ui-button">Reportes</a>
+                    <button type="button" class="boton-cerrar-caja ui-button ui-button--danger" onclick="mostrarModalCerrarCaja()">Cerrar Caja</button>
                 </div>
             </div>
 
@@ -48,8 +48,8 @@
                     </div>
 
                     <div class="modal-panel__actions">
-                        <button type="button" class="modal-btn modal-btn--ghost" onclick="cerrarModalCerrarCaja()">Cancelar</button>
-                        <button type="button" class="modal-btn modal-btn--danger" onclick="verificarYConfirmarCierre()">Cerrar caja</button>
+                        <button type="button" class="modal-btn modal-btn--ghost ui-button" onclick="cerrarModalCerrarCaja()">Cancelar</button>
+                        <button type="button" class="modal-btn modal-btn--danger ui-button ui-button--danger" onclick="verificarYConfirmarCierre()">Cerrar caja</button>
                     </div>
                 </div>
             </div>
@@ -91,8 +91,8 @@
                     </div>
 
                     <div class="modal-panel__actions">
-                        <button type="button" class="modal-btn modal-btn--ghost" onclick="cerrarModalEliminar()">Cancelar</button>
-                        <button type="button" class="modal-btn modal-btn--danger" onclick="verificarYEliminarComanda()">Eliminar comanda</button>
+                        <button type="button" class="modal-btn modal-btn--ghost ui-button" onclick="cerrarModalEliminar()">Cancelar</button>
+                        <button type="button" class="modal-btn modal-btn--danger ui-button ui-button--danger" onclick="verificarYEliminarComanda()">Eliminar comanda</button>
                     </div>
                 </div>
             </div>
@@ -120,8 +120,8 @@
                     </div>
 
                     <div class="modal-panel__actions">
-                        <button type="button" class="modal-btn modal-btn--ghost" onclick="cerrarModalNotaProducto()">Cancelar</button>
-                        <button type="button" class="modal-btn modal-btn--primary" onclick="guardarNotaProductoModal()">Guardar nota</button>
+                        <button type="button" class="modal-btn modal-btn--ghost ui-button" onclick="cerrarModalNotaProducto()">Cancelar</button>
+                        <button type="button" class="modal-btn modal-btn--primary ui-button ui-button--primary" onclick="guardarNotaProductoModal()">Guardar nota</button>
                     </div>
                 </div>
             </div>
@@ -205,7 +205,7 @@
     <!-- MODAL NUEVA COMANDA -->
     <div id="modalComanda" class="modal" style="display: none;">
         <div class="modal-contenidoventa">
-            <span class="cerrar" onclick="cerrarModal()">&times;</span>
+            <button type="button" class="cerrar ui-close" aria-label="Cerrar" onclick="cerrarModal()">&times;</button>
             <div class="modal-column columna-formulario">
                 <div class="columna-izquierda">
                     <div class="sticky-header-comanda">
@@ -285,9 +285,9 @@
                     <div class="footer-modal-comanda">
                         <h4>Total: $<span id="total">0</span></h4>
                         <div class="grupo-botones">
-                            <button type="button" class="boton-modal amarillo" onclick="guardarComanda('abierta')">Guardar Comanda</button>
-                            <button type="button" class="boton-modal verde" onclick="guardarComanda('cerrada')">Cerrar Comanda</button>
-                            <button type="button" class="boton-modal rojo" id="botonEliminarComanda" onclick="eliminarComandaDesdeModal()" style="display: none;">Eliminar Comanda</button>
+                            <button type="button" class="boton-modal amarillo ui-button" onclick="guardarComanda('abierta')">Guardar Comanda</button>
+                            <button type="button" class="boton-modal verde ui-button ui-button--primary" onclick="guardarComanda('cerrada')">Cerrar Comanda</button>
+                            <button type="button" class="boton-modal rojo ui-button ui-button--danger" id="botonEliminarComanda" onclick="eliminarComandaDesdeModal()" style="display: none;">Eliminar Comanda</button>
                         </div>
                     </div>
                 </div>
@@ -302,7 +302,7 @@
                         <input type="text" id="busquedaProducto" placeholder="Buscar producto...">
                         <span class="icono-busqueda"></span>
                     </div>
-                    <button type="button" class="boton-buscar-producto" id="botonBuscarProductos">Buscar</button>
+                    <button type="button" class="boton-buscar-producto ui-button" id="botonBuscarProductos">Buscar</button>
                     <div class="select-wrapper">
                         <label for="selectorCategoriaRapida">Categoría</label>
                         <select id="selectorCategoriaRapida">
@@ -358,8 +358,8 @@
             </div>
 
             <div class="modal-panel__actions">
-                <button type="button" class="modal-btn modal-btn--ghost" onclick="cerrarModalSuperAdmin()">Cancelar</button>
-                <button type="button" class="modal-btn modal-btn--primary" onclick="confirmarSuperadmin()">Confirmar</button>
+                <button type="button" class="modal-btn modal-btn--ghost ui-button" onclick="cerrarModalSuperAdmin()">Cancelar</button>
+                <button type="button" class="modal-btn modal-btn--primary ui-button ui-button--primary" onclick="confirmarSuperadmin()">Confirmar</button>
             </div>
         </div>
     </div>

@@ -13,8 +13,7 @@
     <div class="content-frame export-page">
         <section class="export-head">
             <div>
-                <h2>📤 Exportar reportes</h2>
-                <p>Elige el periodo y recibe el archivo Excel con tus datos.</p>
+                <h2>Exportar reportes</h2>
             </div>
             <div class="period-summary">
                 <div>
@@ -22,7 +21,7 @@
                     <strong>{{ dia_seleccionado }} {{ mes_nombre }} {{ año_seleccionado }}</strong>
                 </div>
             </div>
-            <a href="{% url 'reportes' %}" class="report-btn ghost back-link">Volver a reportes</a>
+            <a href="{% url 'reportes' %}" class="report-btn ghost back-link ui-button">Volver a reportes</a>
         </section>
 
         <div class="export-options">
@@ -54,7 +53,7 @@
                         </label>
                     </div>
                     <div class="form-actions">
-                        <button type="submit" name="exportar" value="1" class="report-btn accent full-width">Descargar mes</button>
+                        <button type="submit" name="exportar" value="1" class="report-btn accent full-width ui-button ui-button--primary">Descargar mes</button>
                     </div>
                 </form>
             </article>
@@ -79,7 +78,7 @@
                         </label>
                     </div>
                     <div class="form-actions">
-                        <button type="submit" name="exportar_anual" value="1" class="report-btn accent full-width">Descargar año</button>
+                        <button type="submit" name="exportar_anual" value="1" class="report-btn accent full-width ui-button ui-button--primary">Descargar año</button>
                     </div>
                 </form>
             </article>
@@ -96,7 +95,7 @@
                         data-confirm-text="Descargar histórico">
                     <input type="hidden" name="exportar_historico" value="1">
                     <div class="form-actions">
-                        <button type="submit" class="report-btn accent full-width">Descargar histórico</button>
+                        <button type="submit" class="report-btn accent full-width ui-button ui-button--primary">Descargar histórico</button>
                     </div>
                 </form>
             </article>

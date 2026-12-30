@@ -128,6 +128,18 @@
 
             window.addEventListener('DOMContentLoaded', () => {
                 initModal();
+                document.querySelectorAll('form[data-confirm-delete]').forEach((form) => {
+                    form.addEventListener('submit', (event) => {
+                        event.preventDefault();
+                        showAppModal(form.dataset.confirmDelete, {
+                            title: 'Confirmar eliminación',
+                            variant: 'danger',
+                            confirmText: 'Eliminar',
+                            cancelText: 'Cancelar',
+                            onConfirm: () => HTMLFormElement.prototype.submit.call(form)
+                        });
+                    });
+                });
                 if (pendingMessages.length) {
                     const [message, options] = pendingMessages.shift();
                     pendingMessages.length = 0;
@@ -138,6 +150,7 @@
     </script>
 
     {% block head %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'core/css/components.css' %}">
 </head>
 
 

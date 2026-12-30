@@ -32,56 +32,6 @@
     color: #000;
 }
 
-.user-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    background-color: #fff;
-    font-size: 0.9rem;
-}
-
-.user-table thead th {
-    background: linear-gradient(135deg, var(--tabla-header-start), var(--tabla-header-end));
-    color: var(--tabla-header-text);
-    padding: 12px 16px;
-    text-align: left;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
-}
-
-.user-table thead th:first-child {
-    border-top-left-radius: 16px;
-}
-
-.user-table thead th:last-child {
-    border-top-right-radius: 16px;
-}
-
-.user-table td {
-    padding: 12px 16px;
-    border-bottom: 1px solid #d9edf4;
-    color: #1f2d35;
-    background-color: transparent;
-}
-
-.user-table tbody tr:nth-child(even) {
-    background-color: var(--tabla-row-alt);
-}
-
-.user-table tbody tr:nth-child(odd) {
-    background-color: #fff;
-}
-
-.user-table tbody tr:hover {
-    background-color: var(--tabla-row-hover);
-}
-
-.user-table tbody tr:last-child td {
-    border-bottom: none;
-}
-
 .status-active {
     color: #28a745;
     font-weight: bold;
@@ -595,12 +545,6 @@ label {
 }
 
 @media (max-width: 640px) {
-    .user-table thead th,
-    .user-table td {
-        padding: 10px 12px;
-        font-size: 0.85rem;
-    }
-
     .grupo-badge {
         font-size: 0.75rem;
         padding: 3px 8px;
@@ -608,11 +552,6 @@ label {
 }
 
 @media (max-width: 480px) {
-    .user-table thead th,
-    .user-table td {
-        padding: 8px 10px;
-    }
-
     .content-header h2 {
         font-size: 1.2rem;
     }

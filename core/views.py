@@ -655,9 +655,15 @@ def clientes(request):
             | Q(direcciones__direccion__icontains=busqueda)
         ).distinct()
 
+    clientes = Paginator(clientes_qs, 10).get_page(request.GET.get('page'))
+    query_params = request.GET.copy()
+    query_params.pop('page', None)
+    query = query_params.urlencode()
+
     return render(request, 'core/clientes.html', {
-        'clientes': clientes_qs,
+        'clientes': clientes,
         'busqueda': busqueda,
+        'extra_query': f"&{query}" if query else '',
     })
 
 
@@ -1433,7 +1439,7 @@ def comandas_eliminadas(request):
         return redirect('inicio')
 
     todas = EliminacionComanda.objects.all().order_by('-fecha_eliminacion')
-    paginator = Paginator(todas, 16)  # 50 por página
+    paginator = Paginator(todas, 10)
     page_number = request.GET.get('page', 1)
     page_obj = paginator.get_page(page_number)
     return render(request, 'core/comandas_eliminadas.html', {

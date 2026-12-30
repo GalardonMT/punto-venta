@@ -252,65 +252,6 @@
     }
 }
 
-.paginacion-eliminadas {
-    margin-top: 12px;
-}
-
-.paginacion-productos {
-    margin-top: 12px;
-    padding: 12px 16px;
-    background-color: #fff;
-    border: 1px solid var(--tabla-border, #b6e0ec);
-    border-radius: 16px;
-    box-shadow: 0 10px 24px rgba(8, 58, 74, 0.06);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-    align-items: center;
-}
-
-.paginacion-info {
-    font-size: 0.9rem;
-    color: #1f2d35;
-}
-
-.paginacion-botones {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.paginacion-estado {
-    font-weight: 600;
-    color: #083a4a;
-}
-
-.paginacion-btn {
-    padding: 8px 16px;
-    border-radius: 999px;
-    border: 1px solid var(--brand-celeste);
-    color: var(--brand-celeste);
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.2s ease-in-out;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.paginacion-btn:hover {
-    background-color: var(--brand-celeste);
-    color: #fff;
-}
-
-.paginacion-btn.disabled {
-    border-color: #b9d3dd;
-    color: #9bb4bf;
-    cursor: not-allowed;
-    background-color: #f2f7fa;
-}
-
 /* -------- Detalle modal -------- */
 .detail-modal {
     width: min(520px, 94vw);

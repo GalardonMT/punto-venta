@@ -1,0 +1,20 @@
+{% if page.paginator.count %}
+<nav class="ui-pagination" aria-label="Paginación de resultados">
+    <span>{{ page.start_index }}–{{ page.end_index }} de {{ page.paginator.count }}</span>
+    {% if page.has_other_pages %}
+    <div class="ui-pagination__controls">
+        {% if page.has_previous %}
+            <a class="ui-button ui-button--small" href="?page={{ page.previous_page_number }}{{ extra_query }}">Anterior</a>
+        {% else %}
+            <button type="button" class="ui-button ui-button--small" disabled>Anterior</button>
+        {% endif %}
+        <span aria-current="page">{{ page.number }} de {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}
+            <a class="ui-button ui-button--small" href="?page={{ page.next_page_number }}{{ extra_query }}">Siguiente</a>
+        {% else %}
+            <button type="button" class="ui-button ui-button--small" disabled>Siguiente</button>
+        {% endif %}
+    </div>
+    {% endif %}
+</nav>
+{% endif %}

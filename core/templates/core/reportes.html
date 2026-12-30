@@ -9,18 +9,16 @@
 {% endblock %}
 
 {% block content %}
-{% now "d/m/Y H:i" as timestamp_actual %}
 <div class="main-content">
     <div class="content-frame reportes-page">
         <div class="content-header header-bar reportes-header">
             <div>
-                <h2>📊 Reportes de Ventas</h2>
-                <p class="reportes-subtitle">Visualiza el rendimiento {{ filtro|capfirst }} y exporta la información clave para tu seguimiento.</p>
+                <h2>Reportes de ventas</h2>
             </div>
             <div class="reportes-actions">
                 <div class="reportes-buttons">
-                    <a href="{% url 'exportar_reportes_mes' %}" class="report-btn ghost">Exportar planilla a Excel</a>
-                    <button type="button" class="report-btn danger" onclick="imprimirVentasDia()">Ventas finales del día</button>
+                    <a href="{% url 'exportar_reportes_mes' %}" class="report-btn ghost ui-button">Exportar planilla a Excel</a>
+                    <button type="button" class="report-btn danger ui-button ui-button--danger" onclick="imprimirVentasDia()">Ventas finales del día</button>
                 </div>
             </div>
         </div>
@@ -31,19 +29,11 @@
                     <span class="indicador-label">Balance del periodo</span>
                     <span class="indicador-valor">${{ total_ventas|floatformat:0 }}</span>
                 </span>
-                <span class="indicador">
-                    <span class="indicador-label">Registros listados</span>
-                    <span class="indicador-valor">{{ historial|length }}</span>
-                </span>
-                <span class="indicador">
-                    <span class="indicador-label">Actualizado</span>
-                    <span class="indicador-valor">{{ timestamp_actual }}</span>
-                </span>
             </div>
             <span class="reportes-etiqueta">Vista {{ filtro|capfirst }}</span>
         </div>
 
-        <div class="filtros-reportes">
+        <div class="filtros-reportes ui-filters">
             <form method="get" id="filtrosReportes" class="filtros-reportes-form">
                 <div class="filtro-grupo filtro-busqueda">
                     <label for="busquedaReportes">Buscar</label>
@@ -51,7 +41,7 @@
                 </div>
                 <div class="filtro-grupo">
                     <label for="filtroPeriodos">Ver periodo</label>
-                    <select id="filtroPeriodos" name="filtro" onchange="this.form.submit()">
+                    <select id="filtroPeriodos" name="filtro">
                         <option value="diario" {% if filtro == 'diario' %}selected{% endif %}>Diario</option>
                         <option value="semanal" {% if filtro == 'semanal' %}selected{% endif %}>Semanal</option>
                         <option value="mensual" {% if filtro == 'mensual' %}selected{% endif %}>Mensual</option>
@@ -60,7 +50,7 @@
                 </div>
                 <div class="filtro-grupo">
                     <label for="ordenReportes">Ordenar por</label>
-                    <select id="ordenReportes" name="orden" onchange="this.form.submit()">
+                    <select id="ordenReportes" name="orden">
                         <option value="fecha_desc" {% if orden_actual == 'fecha_desc' %}selected{% endif %}>Fecha (recientes primero)</option>
                         <option value="fecha_asc" {% if orden_actual == 'fecha_asc' %}selected{% endif %}>Fecha (antiguas primero)</option>
                         <option value="total_desc" {% if orden_actual == 'total_desc' %}selected{% endif %}>Total (mayor a menor)</option>
@@ -69,18 +59,16 @@
                 </div>
                 <div class="filtro-grupo">
                     <label for="metodoPagoFiltro">Método de pago</label>
-                    <select id="metodoPagoFiltro" name="metodo_pago" onchange="this.form.submit()">
+                    <select id="metodoPagoFiltro" name="metodo_pago">
                         <option value="">Todos</option>
                         {% for metodo in metodos_pago %}
                             <option value="{{ metodo }}" {% if metodo_actual == metodo %}selected{% endif %}>{{ metodo|capfirst }}</option>
                         {% endfor %}
                     </select>
                 </div>
-                <noscript>
-                    <button type="submit" class="report-btn accent">Aplicar filtros</button>
-                </noscript>
+                <button type="submit" class="ui-button">Aplicar filtros</button>
             </form>
-            <a href="?" class="boton-limpiar">Limpiar filtros</a>
+            <a href="?" class="boton-limpiar ui-button">Limpiar filtros</a>
         </div>
 
         <div class="tabla-wrapper">
@@ -91,8 +79,8 @@
                 </div>
                 <span class="tabla-pill">Actualizado {{ timestamp_actual }}</span>
             </div>
-            <div class="tabla-scroll tabla-responsive">
-                <table class="table">
+            <div class="tabla-scroll tabla-responsive ui-table-wrap">
+                <table class="ui-table">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -125,7 +113,7 @@
                         </tr>
                         {% empty %}
                         <tr>
-                            <td colspan="11" style="text-align:center;">No hay registros disponibles para este período.</td>
+                            <td colspan="11" class="ui-empty">No hay registros disponibles para este período.</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -133,33 +121,7 @@
             </div>
         </div>
 
-        <div class="paginacion-productos reportes-pagination">
-            <div class="paginacion-info">
-                {% if historial.paginator.count %}
-                    <span>Mostrando {{ historial.start_index }} - {{ historial.end_index }} de {{ historial.paginator.count }}</span>
-                {% else %}
-                    <span>No hay registros disponibles para este período.</span>
-                {% endif %}
-                <span class="balance-actual">Balance actual: ${{ total_ventas|floatformat:0 }}</span>
-            </div>
-            {% if historial.paginator.num_pages > 0 %}
-            <div class="paginacion-botones">
-                {% if historial.has_previous %}
-                    <a class="paginacion-btn" href="?page={{ historial.previous_page_number }}{{ extra_query }}">&laquo; Anterior</a>
-                {% else %}
-                    <span class="paginacion-btn disabled">&laquo; Anterior</span>
-                {% endif %}
-
-                <span class="paginacion-estado">Página {{ historial.number }} de {{ historial.paginator.num_pages }}</span>
-
-                {% if historial.has_next %}
-                    <a class="paginacion-btn" href="?page={{ historial.next_page_number }}{{ extra_query }}">Siguiente &raquo;</a>
-                {% else %}
-                    <span class="paginacion-btn disabled">Siguiente &raquo;</span>
-                {% endif %}
-            </div>
-            {% endif %}
-        </div>
+        {% include 'core/components/pagination.html' with page=historial extra_query=extra_query only %}
 
     </div>
 </div>
@@ -185,18 +147,5 @@ function imprimirVentasDia() {
         });
     });
 }
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const input = document.getElementById('busquedaReportes');
-    const form = document.getElementById('filtrosReportes');
-    if (input && form) {
-        let debounceId;
-        input.addEventListener('input', () => {
-            clearTimeout(debounceId);
-            debounceId = setTimeout(() => form.submit(), 400);
-        });
-    }
-});
 </script>
 {% endblock %}

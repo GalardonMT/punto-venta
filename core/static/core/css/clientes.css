@@ -308,86 +308,6 @@
 	box-shadow: 0 0 0 3px rgba(95, 167, 183, 0.15);
 }
 
-.table {
-	width: 100%;
-	border-collapse: separate;
-	border-spacing: 0;
-	margin-top: 0;
-	background-color: #fff;
-	border: 1px solid var(--tabla-border);
-	border-radius: 18px;
-	box-shadow: 0 14px 32px rgba(8, 58, 74, 0.08);
-	overflow: hidden;
-	font-size: 0.9rem;
-}
-
-.table thead th {
-	background: linear-gradient(135deg, var(--tabla-header-start), var(--tabla-header-end));
-	color: var(--tabla-header-text);
-	padding: 12px 14px;
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
-	font-weight: 700;
-}
-
-.table thead th:first-child {
-	border-top-left-radius: 20px;
-}
-
-.table thead th:last-child {
-	border-top-right-radius: 20px;
-}
-
-.table tbody td {
-	padding: 12px 14px;
-	border-bottom: 1px solid #d9edf4;
-	background-color: transparent;
-	color: #1f2d35;
-	vertical-align: middle;
-	text-align: center;
-}
-
-.table tbody tr:nth-child(even) {
-	background-color: var(--tabla-row-alt);
-}
-
-.table tbody tr:nth-child(odd) {
-	background-color: #fff;
-}
-
-.table tbody tr:hover {
-	background-color: var(--tabla-row-hover);
-}
-
-.table tbody tr:last-child td {
-	border-bottom: none;
-}
-
-.table button {
-	margin: 2px;
-	padding: 6px 10px;
-	min-width: 80px;
-	font-size: 14px;
-	border-radius: 6px;
-	cursor: pointer;
-	border: none;
-	background-color: var(--brand-celeste);
-	color: white;
-	transition: background-color 0.2s ease-in-out;
-}
-
-.table button:hover {
-	background-color: var(--brand-celeste-dark);
-}
-
-.btn-eliminar-cliente {
-	background-color: #e54b4b !important;
-}
-
-.btn-eliminar-cliente:hover {
-	background-color: #c53f3f !important;
-}
-
 .lista-direcciones {
 	list-style: none;
 	text-align: left;
@@ -395,15 +315,6 @@
 }
 
 @media (max-width: 768px) {
-	.tabla-productos .table thead th,
-	.tabla-productos .table td {
-		padding: 10px 12px;
-	}
-
-	.tabla-productos .table {
-		font-size: 0.85rem;
-	}
-
 	.filtros-productos form {
 		flex-direction: column;
 		align-items: stretch;
@@ -426,17 +337,6 @@
 		padding: 18px 16px;
 		border-radius: 10px;
 		max-height: 94vh;
-	}
-}
-
-@media (max-width: 560px) {
-	.tabla-productos .table thead th,
-	.tabla-productos .table td {
-		padding: 8px 10px;
-	}
-
-	.tabla-productos .table {
-		font-size: 0.8rem;
 	}
 }
 

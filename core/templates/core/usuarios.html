@@ -5,7 +5,6 @@
 <head>
     <title>Punto de Venta - Usuarios</title>
     <link rel="stylesheet" href="{% static 'core/css/usuarios.css' %}">
-    <link rel="stylesheet" href="{% static 'core/css/productos.css' %}">
 </head>
 {% endblock %}
 
@@ -13,20 +12,20 @@
 <div class="main-content">
     <div class="content-frame">
         <div class="content-header">
-            <h2>👤 Administración de Usuarios</h2>
+            <h2>Usuarios</h2>
             <span class="indicador">
                 <span class="indicador-label">Total de usuarios registrados: {{ total_usuarios }}</span>
             </span>
         </div>
 
-        <div class="table-responsive tabla-responsive">
-            <table class="user-table">
+        <div class="table-responsive tabla-responsive ui-table-wrap">
+            <table class="ui-table">
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>Nombre de usuario</th>
                         <th>Grupo</th>
-                        <th>Fecha de registro</th>
+                        <th>Último acceso</th>
                         <th>Estado</th>
                         <th>Acciones</th>
                     </tr>
@@ -54,29 +53,29 @@
                             {% endif %}
                         </td>
                         <td>
-                            <button class="btn-detalle" 
+                            <button type="button" class="ui-button ui-button--small"
                                     onclick="mostrarDetalleUsuario('{{ usuario.id }}','{{ usuario.username }}')">
                                 Ver Detalle
                             </button>
 
-                            <button class="btn-detalle" 
+                            <button type="button" class="ui-button ui-button--small"
                                 onclick="abrirModalEditar('{{ usuario.id }}','{{ usuario.username }}','{{ usuario.groups.first.name }}')">
                                 Editar
                             </button>
 
                             {% if usuario.is_active %}
-                            <button class="btn-detalle desactivar"
+                            <button class="ui-button ui-button--small"
                                     onclick="confirmarCambioEstado('{{ usuario.id }}', '{{ usuario.username }}', false)">
                                 Desactivar
                             </button>
                             {% else %}
-                            <button class="btn-detalle activar"
+                            <button class="ui-button ui-button--small"
                                     onclick="confirmarCambioEstado('{{ usuario.id }}', '{{ usuario.username }}', true)">
                                 Activar
                             </button>
                             {% endif %}
 
-                            <button class="btn-detalle eliminar"
+                            <button class="ui-button ui-button--small ui-button--danger"
                                     onclick="confirmarEliminarUsuario('{{ usuario.id }}', '{{ usuario.username }}')">
                                 Eliminar
                             </button>
@@ -86,40 +85,15 @@
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="6" style="text-align:center;">No hay usuarios registrados.</td>
+                        <td colspan="6" class="ui-empty">No hay usuarios registrados.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
-            <div class="paginacion-productos">
-                <div class="paginacion-info">
-                    {% if usuarios.paginator.count %}
-                        <span>Mostrando {{ usuarios.start_index }} - {{ usuarios.end_index }} de {{ usuarios.paginator.count }}</span>
-                    {% else %}
-                        <span>No hay usuarios registrados.</span>
-                    {% endif %}
-                </div>
-                {% if usuarios.paginator.num_pages > 0 %}
-                <div class="paginacion-botones">
-                    {% if usuarios.has_previous %}
-                        <a class="paginacion-btn" href="?page={{ usuarios.previous_page_number }}">&laquo; Anterior</a>
-                    {% else %}
-                        <span class="paginacion-btn disabled">&laquo; Anterior</span>
-                    {% endif %}
-
-                    <span class="paginacion-estado">Página {{ usuarios.number }} de {{ usuarios.paginator.num_pages }}</span>
-
-                    {% if usuarios.has_next %}
-                        <a class="paginacion-btn" href="?page={{ usuarios.next_page_number }}">Siguiente &raquo;</a>
-                    {% else %}
-                        <span class="paginacion-btn disabled">Siguiente &raquo;</span>
-                    {% endif %}
-                </div>
-                {% endif %}
-            </div>
+            {% include 'core/components/pagination.html' with page=usuarios only %}
             <div id="modalEditarUsuario" class="modal-editar">
                 <div class="modal-contenido-editar">
-                    <span class="cerrar-editar" onclick="cerrarModalEditar()">&times;</span>
+                    <button type="button" class="cerrar-editar ui-close" aria-label="Cerrar" onclick="cerrarModalEditar()">&times;</button>
                     <h2>Editar Usuario</h2>
                     <form id="formEditarUsuario" onsubmit="enviarEdicion(event)">
                         <input type="hidden" id="editarUserId">
@@ -139,8 +113,8 @@
                         <input type="password" id="confirmarPassword" required>
 
 
-                        <button type="submit" class="btn-detalle">Guardar Cambios</button>
-                        <button type="button" class="btn-detalle" onclick="cerrarModalEditar()">Cancelar</button>
+                        <button type="submit" class="ui-button ui-button--primary">Guardar Cambios</button>
+                        <button type="button" class="ui-button ui-button--small" onclick="cerrarModalEditar()">Cancelar</button>
                     </form>
                 </div>
             </div>
@@ -148,11 +122,11 @@
             <!-- Modal para confirmar activación/desactivación -->
             <div id="modalConfirmarEstado" class="modal">
                 <div class="modal-contenido">
-                    <span class="cerrar" onclick="cerrarModalEstado()">&times;</span>
+                    <button type="button" class="cerrar ui-close" aria-label="Cerrar" onclick="cerrarModalEstado()">&times;</button>
                     <h3 id="textoConfirmacionEstado"></h3>
                     <div style="margin-top: 20px;">
-                        <button class="btn-detalle" onclick="cambiarEstadoUsuarioConfirmado()">Confirmar</button>
-                        <button class="btn-detalle" onclick="cerrarModalEstado()">Cancelar</button>
+                        <button class="ui-button ui-button--primary" onclick="cambiarEstadoUsuarioConfirmado()">Confirmar</button>
+                        <button class="ui-button ui-button--small" onclick="cerrarModalEstado()">Cancelar</button>
                     </div>
                 </div>
             </div>
@@ -160,19 +134,19 @@
             <!-- Modal de detalles -->
             <div id="modalDetalleUsuario" class="modal">
                 <div class="modal-contenido">
-                    <span class="cerrar" onclick="cerrarModalDetalle()">&times;</span>
+                    <button type="button" class="cerrar ui-close" aria-label="Cerrar" onclick="cerrarModalDetalle()">&times;</button>
                     <div id="contenido-detalle"></div>
                 </div>
             </div>
             <!-- Modal de confirmación de eliminación -->
             <div id="modalConfirmarEliminar" class="modal-confirmar-eliminar">
                 <div class="modal-contenido-eliminar">
-                    <span class="cerrar" onclick="cerrarModalEliminar()">&times;</span>
+                    <button type="button" class="cerrar ui-close" aria-label="Cerrar" onclick="cerrarModalEliminar()">&times;</button>
                     <h3>¿Eliminar al usuario <span id="nombreEliminar"></span>?</h3>
                     <p>Esta acción no se puede deshacer.</p>
                     <div class="botones-confirmacion-eliminar">
-                        <button class="btn-confirmar-eliminar" onclick="eliminarUsuarioConfirmado()">Confirmar</button>
-                        <button class="btn-cancelar-eliminar" onclick="cerrarModalEliminar()">Cancelar</button>
+                        <button class="btn-confirmar-eliminar ui-button ui-button--danger" onclick="eliminarUsuarioConfirmado()">Confirmar</button>
+                        <button class="btn-cancelar-eliminar ui-button" onclick="cerrarModalEliminar()">Cancelar</button>
                     </div>
                 </div>
             </div>

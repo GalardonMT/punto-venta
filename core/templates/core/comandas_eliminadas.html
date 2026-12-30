@@ -14,18 +14,16 @@
     <div class="content-frame">
         <div class="content-header eliminadas-header header-bar">
             <div class="header-title">
-                <h2>📄 Comandas Eliminadas</h2>
-                <p class="subtitle">Revisa, inspecciona y limpia los registros eliminados cuando sea necesario.</p>
+                <h2>Comandas eliminadas</h2>
             </div>
             <div class="header-buttons">
-                <a href="{% url 'venta' %}" class="boton-agregar boton-sutil">← Volver a ventas</a>
-                <button id="btnEliminarTodas" class="boton-agregar boton-peligro" type="button">Limpiar comandas eliminadas</button>
+                <a href="{% url 'venta' %}" class="boton-agregar boton-sutil ui-button">← Volver a ventas</a>
+                <button id="btnEliminarTodas" class="boton-agregar boton-peligro ui-button ui-button--danger" type="button">Limpiar comandas eliminadas</button>
             </div>
         </div>
 
         <div class="venta-panel">
             <div class="seccion-comandas eliminadas-panel">
-                <div class="titulo">🔴 Historial de Eliminaciones</div>
                 <div class="contenedor-burbujas" id="burbujasEliminadas">
                     {% for comanda in comandas %}
                         <div class="burbuja burbuja-eliminada"
@@ -43,26 +41,7 @@
                         <p>No hay comandas eliminadas.</p>
                     {% endfor %}
                 </div>
-                <div class="paginacion-productos paginacion-eliminadas">
-                    <div class="paginacion-info">
-                        <span>Mostrando {{ comandas.start_index }} - {{ comandas.end_index }} de {{ comandas.paginator.count }}</span>
-                    </div>
-                    <div class="paginacion-botones">
-                        {% if comandas.has_previous %}
-                            <a class="paginacion-btn" href="?page={{ comandas.previous_page_number }}">&laquo; Anterior</a>
-                        {% else %}
-                            <span class="paginacion-btn disabled">&laquo; Anterior</span>
-                        {% endif %}
-
-                        <span class="paginacion-estado">Página {{ comandas.number }} de {{ comandas.paginator.num_pages }}</span>
-
-                        {% if comandas.has_next %}
-                            <a class="paginacion-btn" href="?page={{ comandas.next_page_number }}">Siguiente &raquo;</a>
-                        {% else %}
-                            <span class="paginacion-btn disabled">Siguiente &raquo;</span>
-                        {% endif %}
-                    </div>
-                </div>
+                {% include 'core/components/pagination.html' with page=comandas only %}
             </div>
         </div>
     </div>
@@ -123,8 +102,8 @@
             </div>
             <div id="errorVerificacion" class="modal-error"></div>
             <div class="modal-panel__actions">
-                <button type="button" class="modal-btn modal-btn--ghost" onclick="cerrarModalAdmin()">Cancelar</button>
-                <button type="submit" class="modal-btn modal-btn--danger">Eliminar registros</button>
+                <button type="button" class="modal-btn modal-btn--ghost ui-button" onclick="cerrarModalAdmin()">Cancelar</button>
+                <button type="submit" class="modal-btn modal-btn--danger ui-button ui-button--danger">Eliminar registros</button>
             </div>
         </form>
     </div>

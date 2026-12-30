@@ -14,15 +14,15 @@
     <div class="main-content">
         <div class="content-frame">
             <div class="content-header header-bar">
-                <h2>🍔 Productos</h2>
+                <h2>Productos</h2>
                 <div>
-                    <button onclick="mostrarModalCategoria()" class="boton-agregar">Gestionar categorías</button>
-                    <button onclick="mostrarModal()" class="boton-agregar">Agregar nuevo producto</button>
+                    <button onclick="mostrarModalCategoria()" class="boton-agregar ui-button">Gestionar categorías</button>
+                    <button onclick="mostrarModal()" class="boton-agregar ui-button ui-button--primary">Agregar nuevo producto</button>
                 </div>
 
                 <div id="modalProducto" class="modal">
                     <div class="modal-contenido">
-                        <span class="cerrar" onclick="cerrarModal()">&times;</span>
+                        <button type="button" class="cerrar ui-close" aria-label="Cerrar" onclick="cerrarModal()">&times;</button>
                         <form method="POST" enctype="multipart/form-data" id="formAgregarProducto">
                             {% csrf_token %}
                             <h3>Agregar nuevo producto</h3>
@@ -45,13 +45,13 @@
                                 {{ form.imagen }}
                             </div>
 
-                            <button type="submit">Agregar Producto</button>
+                            <button type="submit" class="ui-button ui-button--primary">Agregar Producto</button>
                         </form>
                     </div>
                 </div>
                 <div id="modalCategoria" class="modal">
                     <div class="modal-contenido">
-                        <span class="cerrar" onclick="cerrarModalCategoria()">&times;</span>
+                        <button type="button" class="cerrar ui-close" aria-label="Cerrar" onclick="cerrarModalCategoria()">&times;</button>
                         <h3>Gestionar categorías</h3>
 
                         <!-- Formulario para agregar nueva categoría -->
@@ -59,7 +59,7 @@
                             {% csrf_token %}
                             <label for="nombre_categoria">Nueva categoría:</label>
                             <input type="text" id="nombre_categoria" name="nombre_categoria" required>
-                            <button type="submit">Agregar</button>
+                            <button type="submit" class="ui-button ui-button--primary">Agregar</button>
                         </form>
 
                         <hr>
@@ -69,9 +69,9 @@
                             {% for cat in categorias %}
                             <li style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                                 <span>{{ cat.nombre }}</span>
-                                <form method="POST" action="{% url 'eliminar_categoria' cat.id %}" onsubmit="return confirm('¿Eliminar esta categoría?')">
+                                <form method="POST" action="{% url 'eliminar_categoria' cat.id %}" data-confirm-delete="¿Eliminar esta categoría?">
                                     {% csrf_token %}
-                                    <button type="submit" style="background-color: red; color: white;">Eliminar</button>
+                                    <button type="submit" class="ui-button ui-button--small ui-button--danger">Eliminar</button>
                                 </form>
                             </li>
                             {% endfor %}
@@ -82,7 +82,7 @@
 
             </div>
 
-            <div class="filtros-productos">
+            <div class="filtros-productos ui-filters">
                 <form method="get" id="filtrosProductos">
                     <div class="filtro-grupo filtro-busqueda">
                         <label for="busquedaProductos">Buscar</label>
@@ -91,7 +91,7 @@
 
                     <div class="filtro-grupo">
                         <label for="ordenProductos">Ordenar por</label>
-                        <select id="ordenProductos" name="orden" onchange="this.form.submit()">
+                        <select id="ordenProductos" name="orden">
                             <option value="nombre_asc" {% if orden_actual == 'nombre_asc' %}selected{% endif %}>Nombre (A → Z)</option>
                             <option value="nombre_desc" {% if orden_actual == 'nombre_desc' %}selected{% endif %}>Nombre (Z → A)</option>
                             <option value="precio_asc" {% if orden_actual == 'precio_asc' %}selected{% endif %}>Precio (menor a mayor)</option>
@@ -101,7 +101,7 @@
 
                     <div class="filtro-grupo">
                         <label for="categoriaFiltro">Filtrar por categoría</label>
-                        <select id="categoriaFiltro" name="categoria" onchange="this.form.submit()">
+                        <select id="categoriaFiltro" name="categoria">
                             <option value="">Todas</option>
                             {% for categoria in categorias %}
                                 <option value="{{ categoria.id }}" {% if categoria_actual == categoria.id %}selected{% endif %}>{{ categoria.nombre }}</option>
@@ -109,9 +109,7 @@
                         </select>
                     </div>
 
-                    <noscript>
-                        <button type="submit" class="boton-agregar">Aplicar filtros</button>
-                    </noscript>
+                    <button type="submit" class="ui-button">Aplicar filtros</button>
                 </form>
                 <div class="resumen-resultados">
                     <div class="resumen-indicadores">
@@ -124,11 +122,11 @@
                             <span class="indicador-valor">{{ categorias|length }}</span>
                         </span>
                     </div>
-                    <a href="{% url 'productos' %}" class="boton-limpiar">Limpiar filtros</a>
+                    <a href="{% url 'productos' %}" class="boton-limpiar ui-button">Limpiar filtros</a>
                 </div>
             </div>
-            <div class="tabla-responsive tabla-productos">
-                <table class="table">
+            <div class="tabla-responsive tabla-productos ui-table-wrap">
+                <table class="ui-table">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -156,52 +154,33 @@
                             <td><span id="categoria-{{ producto.id }}" data-valor="{% if producto.categoria %}{{ producto.categoria.id }}{% else %}{% endif %}">{% if producto.categoria %}{{ producto.categoria.nombre }}{% else %}Sin categoría{% endif %}</span></td>
                             <td><span id="precio-{{ producto.id }}">{{ producto.precio }}</span></td>
                             <td id="acciones-{{ producto.id }}">
-                                <form method="POST" action="{% url 'eliminar_producto' producto.id %}" style="display:inline;">
+                                <form method="POST" action="{% url 'eliminar_producto' producto.id %}" class="ui-row-actions" data-confirm-delete="¿Eliminar este producto?">
                                     {% csrf_token %}
-                                    <button type="button"
+                                    <button type="button" class="ui-button ui-button--small"
                                         onclick="abrirModalEditarProducto(this)"
                                         data-id="{{ producto.id }}"
                                         data-imagen-url="{% if producto.imagen %}{{ producto.imagen.url }}{% endif %}">
                                         Editar
                                     </button>
-                                    <button onclick="return confirm('¿Eliminar este producto?')" style="background-color:red;">Eliminar</button>
+                                    <button type="submit" class="ui-button ui-button--small ui-button--danger">Eliminar</button>
                                 </form>
                             </td>
                         </tr>
                         {% endfor %}
                         {% if productos|length == 0 %}
                         <tr>
-                            <td colspan="7">No se encontraron productos con los criterios seleccionados.</td>
+                            <td colspan="7" class="ui-empty">No se encontraron productos con los criterios seleccionados.</td>
                         </tr>
                         {% endif %}
                     </tbody>
                 </table>
             </div>
 
-                <div class="paginacion-productos">
-                    <div class="paginacion-info">
-                        <span>Mostrando {{ page_obj.start_index }} - {{ page_obj.end_index }} de {{ page_obj.paginator.count }}</span>
-                    </div>
-                    <div class="paginacion-botones">
-                        {% if page_obj.has_previous %}
-                            <a class="paginacion-btn" href="?page={{ page_obj.previous_page_number }}{{ extra_query }}">&laquo; Anterior</a>
-                        {% else %}
-                            <span class="paginacion-btn disabled">&laquo; Anterior</span>
-                        {% endif %}
-
-                        <span class="paginacion-estado">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
-
-                        {% if page_obj.has_next %}
-                            <a class="paginacion-btn" href="?page={{ page_obj.next_page_number }}{{ extra_query }}">Siguiente &raquo;</a>
-                        {% else %}
-                            <span class="paginacion-btn disabled">Siguiente &raquo;</span>
-                        {% endif %}
-                    </div>
-                </div>
+                {% include 'core/components/pagination.html' with page=page_obj extra_query=extra_query only %}
 
                 <div id="modalEditarProducto" class="modal-editar">
                     <div class="modal-contenido-editar">
-                        <span class="cerrar-editar" onclick="cerrarModalEditarProducto()">&times;</span>
+                        <button type="button" class="cerrar-editar ui-close" aria-label="Cerrar" onclick="cerrarModalEditarProducto()">&times;</button>
                         <h2>Editar producto</h2>
                         <form id="formEditarProducto" method="post" enctype="multipart/form-data" onsubmit="enviarEdicionProducto(event)">
                             {% csrf_token %}
@@ -228,11 +207,11 @@
                             <label for="editarImagen">Imagen:</label>
                             <input type="file" id="editarImagen" name="imagen" accept="image/*">
                             <div id="editarImagenPreview" class="editar-imagen-preview"></div>
-                            <button type="button" class="btn-detalle btn-imagen" id="btnToggleImagen" onclick="toggleEliminarImagenEditar()">Eliminar imagen actual</button>
+                            <button type="button" class="btn-detalle btn-imagen ui-button" id="btnToggleImagen" onclick="toggleEliminarImagenEditar()">Eliminar imagen actual</button>
 
                             <div class="modal-actions">
-                                <button type="submit" class="btn-detalle">Guardar Cambios</button>
-                                <button type="button" class="btn-detalle" onclick="cerrarModalEditarProducto()">Cancelar</button>
+                                <button type="submit" class="btn-detalle ui-button ui-button--primary">Guardar Cambios</button>
+                                <button type="button" class="btn-detalle ui-button" onclick="cerrarModalEditarProducto()">Cancelar</button>
                             </div>
                         </form>
                     </div>
@@ -265,17 +244,4 @@
     });
     </script>
     <script src="{% static 'core/js/productos.js' %}"></script>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const input = document.getElementById('busquedaProductos');
-        const form = document.getElementById('filtrosProductos');
-        if (input && form) {
-            let debounceId;
-            input.addEventListener('input', () => {
-                clearTimeout(debounceId);
-                debounceId = setTimeout(() => form.submit(), 400);
-            });
-        }
-    });
-    </script>
 {% endblock %}

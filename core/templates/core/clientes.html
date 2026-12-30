@@ -12,15 +12,15 @@
 	<div class="main-content">
 		<div class="content-frame">
 			<div class="content-header header-bar">
-				<h2>👤 Clientes</h2>
+				<h2>Clientes</h2>
 				<div>
-					<button type="button" onclick="mostrarModalCliente()" class="boton-agregar">Agregar cliente</button>
+					<button type="button" onclick="mostrarModalCliente()" class="boton-agregar ui-button ui-button--primary">Agregar cliente</button>
 				</div>
 			</div>
 
 			<div id="modalCliente" class="modal">
 				<div class="modal-contenido">
-					<span class="cerrar" onclick="cerrarModalCliente()">&times;</span>
+					<button type="button" class="cerrar ui-close" aria-label="Cerrar" onclick="cerrarModalCliente()">&times;</button>
 					<form method="POST" id="formAgregarCliente">
 						{% csrf_token %}
 						<h3>Crear cliente</h3>
@@ -34,19 +34,19 @@
 						<div class="direcciones-wrap">
 							<div class="direcciones-header">
 								<h4>Direcciones *</h4>
-								<button type="button" id="btnAgregarDireccion" class="btn-agregar-direccion">Agregar direccion</button>
+								<button type="button" id="btnAgregarDireccion" class="btn-agregar-direccion ui-button ui-button--small">Agregar direccion</button>
 							</div>
 							<div id="direccionesContainer"></div>
 						</div>
 
-						<button type="submit">Guardar cliente</button>
+						<button type="submit" class="ui-button ui-button--primary">Guardar cliente</button>
 					</form>
 				</div>
 			</div>
 
 			<div id="modalEditarCliente" class="modal">
 				<div class="modal-contenido">
-					<span class="cerrar" onclick="cerrarModalEditarCliente()">&times;</span>
+					<button type="button" class="cerrar ui-close" aria-label="Cerrar" onclick="cerrarModalEditarCliente()">&times;</button>
 					<form id="formEditarCliente">
 						{% csrf_token %}
 						<h3>Editar cliente</h3>
@@ -62,40 +62,38 @@
 						<div class="direcciones-wrap">
 							<div class="direcciones-header">
 								<h4>Direcciones *</h4>
-								<button type="button" id="btnAgregarDireccionEditar" class="btn-agregar-direccion">Agregar direccion</button>
+								<button type="button" id="btnAgregarDireccionEditar" class="btn-agregar-direccion ui-button ui-button--small">Agregar direccion</button>
 							</div>
 							<div id="direccionesEditarContainer"></div>
 						</div>
 
-						<button type="submit">Guardar cambios</button>
+						<button type="submit" class="ui-button ui-button--primary">Guardar cambios</button>
 					</form>
 				</div>
 			</div>
 
-			<div class="filtros-productos filtros-clientes">
+			<div class="filtros-productos filtros-clientes ui-filters">
 				<form method="get" id="filtrosClientes">
 					<div class="filtro-grupo filtro-busqueda">
 						<label for="busquedaClientes">Buscar</label>
 						<input type="search" id="busquedaClientes" name="q" placeholder="Nombre, telefono o direccion" value="{{ busqueda }}">
 					</div>
 
-					<noscript>
-						<button type="submit" class="boton-agregar">Aplicar filtros</button>
-					</noscript>
+					<button type="submit" class="ui-button">Aplicar filtros</button>
 				</form>
 				<div class="resumen-resultados">
 					<div class="resumen-indicadores">
 						<span class="indicador">
 							<span class="indicador-label">Clientes encontrados</span>
-							<span class="indicador-valor">{{ clientes|length }}</span>
+							<span class="indicador-valor">{{ clientes.paginator.count }}</span>
 						</span>
 					</div>
-					<a href="{% url 'clientes' %}" class="boton-limpiar">Limpiar filtros</a>
+					<a href="{% url 'clientes' %}" class="boton-limpiar ui-button">Limpiar filtros</a>
 				</div>
 			</div>
 
-			<div class="tabla-responsive tabla-productos">
-				<table class="table">
+			<div class="tabla-responsive tabla-productos ui-table-wrap">
+				<table class="ui-table">
 					<thead>
 						<tr>
 							<th>ID</th>
@@ -122,13 +120,13 @@
 							</td>
 							<td id="acciones-cliente-{{ cliente.id }}">
 								<button
-									type="button"
+									type="button" class="ui-button ui-button--small"
 									onclick="abrirModalEditarCliente('{{ cliente.id }}')">
 									Editar
 								</button>
 								<button
 									type="button"
-									class="btn-eliminar-cliente"
+									class="ui-button ui-button--danger ui-button--small"
 									onclick="confirmarEliminarCliente('{{ cliente.id }}')">
 									Eliminar
 								</button>
@@ -136,12 +134,13 @@
 						</tr>
 						{% empty %}
 						<tr>
-							<td colspan="5">No hay clientes registrados.</td>
+							<td colspan="5" class="ui-empty">{% if busqueda %}No se encontraron clientes.{% else %}No hay clientes registrados.{% endif %}</td>
 						</tr>
 						{% endfor %}
 					</tbody>
 				</table>
 			</div>
+			{% include 'core/components/pagination.html' with page=clientes extra_query=extra_query only %}
 		</div>
 	</div>
 
